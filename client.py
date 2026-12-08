@@ -53,7 +53,7 @@ try:
         model="openai/gpt-oss-20b",
         messages=[
             {"role": "system","content": SYSTEM_PROMPT},
-            {"role": "user","content": "Hello Jarvis, Tell me what is python?"}
+            {"role": "user","content": "Hello Jarvis, Tell me what is machine learning?"}
         ]
     )
 

@@ -6,11 +6,20 @@ recogniser = sr.Recognizer()
 engine = pyttsx3.init()
 
 def speak(text):
+    engine.setProperty('rate', 200)
     engine.say(text)
     engine.runAndWait()
 
-# speak("Hello! I am your voice assistant. How can I help you today?")
-engine.setProperty('rate', 190)
+if __name__ == "__main__":
 
-engine.say("Hi, how are you ?")
-engine.runAndWait()
+    speak()
+    
+
+    speak("Hi, how are you ?")
+    
+
+    speech = ""
+
+
+# while "exit" not in speech.lower():
+#     pass
