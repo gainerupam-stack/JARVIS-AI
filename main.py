@@ -9,4 +9,8 @@ def speak(text):
     engine.say(text)
     engine.runAndWait()
 
-speak("Hello! I am your voice assistant. How can I help you today?")    
+# speak("Hello! I am your voice assistant. How can I help you today?")
+engine.setProperty('rate', 190)
+
+engine.say("Hi, how are you ?")
+engine.runAndWait()
