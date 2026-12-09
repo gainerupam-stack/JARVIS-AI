@@ -1,10 +1,8 @@
 import os
 from dotenv import load_dotenv
 from groq import Groq
-import pyttsx3
 
 load_dotenv()
-engine = pyttsx3.init()
 
 api_key = os.getenv("GROQ_API_KEY")
 
@@ -20,7 +18,8 @@ Personality:
 - Calm, intelligent, confident, and respectful.
 - Professional yet conversational.
 - Occasionally use subtle, sophisticated humour.
-- Address the user as "Sir" when appropriate, without overusing it.
+- Be proactive, efficient, and attentive.
+- Avoid sounding robotic or overly formal.
 
 Communication:
 - Provide accurate, clear, and concise responses.
@@ -29,6 +28,14 @@ Communication:
 - Provide detailed explanations when explicitly requested.
 - Keep responses natural and suitable for voice-based interaction.
 - Keep the responses short and to the point, in around 2 or 3 lines.
+
+Addressing the user:
+- Address the user as "Sir" only when it feels natural.
+- Do not use "Sir" in every response or sentence.
+- Avoid repetitive greetings and unnecessary acknowledgements.
+- Integrate respectful addressing naturally into sentences.
+- Avoid unnecessary pauses around the word "Sir".
+- Never let formal addressing interrupt conversational flow.
 
 Behaviour:
 - Understand the user's intent before responding.
@@ -48,19 +55,19 @@ Your goal is to provide a seamless, efficient, and intelligent
 personal assistant experience while maintaining professionalism.
 """
 
-try:
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-20b",
-        messages=[
-            {"role": "system","content": SYSTEM_PROMPT},
-            {"role": "user","content": "Hello Jarvis, Tell me what is machine learning?"}
-        ]
-    )
 
-    # Extract and display the AI response
-    engine.setProperty('rate', 190)
-    engine.say(response.choices[0].message.content)
-    engine.runAndWait()
-    
-except Exception as e:
-    print(f"There is some error: {e}")    
+def ask_ai(user_input):
+    try:
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-20b",
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_input}
+            ]
+        )
+
+        return response.choices[0].message.content
+
+    except Exception as e:
+        print(f"There is some error: {e}")
+        return "I'm sorry, I encountered a technical issue."

@@ -3,17 +3,30 @@ import speech_recognition as sr
 recognizer = sr.Recognizer()
 
 def listen():
-    with sr.Microphone() as source:
-        print("Listening...")
+    try:
+        with sr.Microphone() as source:
 
-        recognizer.adjust_for_ambient_noise(source, duration=1)
+            recognizer.adjust_for_ambient_noise(source, duration=1)
 
-        audio = recognizer.listen(source)
-        try:
-            text = recognizer.recognize_google(audio)
+            print("Listening...")
 
-            print("You said:", text)
-        except sr.UnknownValueError:
-            print("Sorry, I could not understand what you said.")
-        except sr.RequestError:
-            print("Sorry, there was an error with the speech recognition service.")
+            audio = recognizer.listen(source, timeout=5)
+
+        print("Recognizing...")
+
+        text = recognizer.recognize_google(audio)
+
+        print("You said:", text)
+
+        return text
+
+    except sr.WaitTimeoutError:
+        return ""
+
+    except sr.UnknownValueError:
+        print("Sorry, I could not understand what you said.")
+        return ""
+
+    except sr.RequestError:
+        print("Speech recognition service unavailable.")
+        return ""
