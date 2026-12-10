@@ -1,22 +1,19 @@
 import speech_recognition as sr
+from rich import print
 
 recognizer = sr.Recognizer()
+recognizer.pause_threshold = 1.0
 
 def listen():
     try:
         with sr.Microphone() as source:
-
             recognizer.adjust_for_ambient_noise(source, duration=1)
+            print("[cyan]Listening...[/cyan]")
+            audio = recognizer.listen(source, timeout=5,phrase_time_limit=15)
 
-            print("Listening...")
-
-            audio = recognizer.listen(source, timeout=5)
-
-        print("Recognizing...")
-
+        print("[cyan]Recognizing...[/cyan]")
         text = recognizer.recognize_google(audio)
-
-        print("You said:", text)
+        print("[bold yellow]You:[/bold yellow]", text)
 
         return text
 
